@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泰有動力訂購頁</title>
+<meta name="claude:search" content="A concept product booking page for a Bangkok sports-travel package called THAI IN MOTION, with three tabs: race travel for HYROX Bangkok, year-round sports holidays, and a standalone guided morning culture run. Visitors pick a package level, choose flight, hotel, nights and travellers, see the required core sports experiences, tick optional add-ons, and watch the total price update live in a side summary. Bold orange and charcoal fitness look, like an online travel agency checkout mock-up, with a Chinese and English language switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="event.webp">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#161412,#f3f0ea);--mute:light-dark(#5e5850,#b3ab9f);--soft:light-dark(#f4f1ec,#1e1c1a);--line:light-dark(#e2ddd5,#36322e);--brand:#ff4a1c;--brand-d:light-dark(#d63a10,#ff6a42);--dark:light-dark(#1b1917,#0b0a09);--sky:light-dark(#0057ff,#6fa0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Archivo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.en{font-family:"Archivo",sans-serif;font-stretch:112%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--dark);color:#f3f0ea;font-size:13px;text-align:center;padding:7px 16px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{font-family:"Archivo";font-stretch:120%;font-weight:900;font-size:20px;letter-spacing:-.01em}
+.logo span{font-size:13px;color:var(--mute)}
+.mark{width:34px;height:34px}
+nav{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--brand-d)}
+nav a[aria-current=page]{color:var(--brand-d);font-weight:700;box-shadow:inset 0 -3px var(--brand)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:transparent;min-height:40px;min-width:52px;padding:0 12px;font-size:14px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){nav{margin-left:0;width:100%;gap:0;order:3}nav a{flex:1;text-align:center;padding:10px 4px}.lang{margin-left:auto}}
+</style>
+<div class="note" data-en="Concept page for a proposal: not a real booking system. All prices are illustrative model values.">提案示意頁面：非真實訂購系統，所有價格皆為財務建模的示意值</div>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="THAI IN MOTION 首頁" data-en-label="THAI IN MOTION home">
+    <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#ff4a1c"/><path d="M8 24 L14 12 L19 19 L22 14 L27 24" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="9" r="2.6" fill="#fff"/></svg>
+    <b>THAI IN MOTION</b><span>泰有動力</span>
+  </a>
+  <nav aria-label="主選單" data-en-label="Main menu"><a href="#event" data-tab="event" data-en="Race trips">賽事旅遊</a><a href="#fit" data-tab="fit" data-en="Sports holidays">運動自由行</a><a href="#run" data-tab="run" data-en="Culture run">文化慢跑</a></nav>
+  <div class="lang" role="group" aria-label="語言 Language"><button type="button" id="lzh" aria-pressed="true">中文</button><button type="button" id="len" aria-pressed="false">EN</button></div>
+</div></header>
+
+<style>
+.hero{background:#2a1408;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.hpic{position:absolute;inset:0;margin:0;z-index:-1}
+.hpic img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block}
+.hpic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,10,4,.86) 0%,rgba(24,10,4,.62) 40%,rgba(24,10,4,.12) 75%,rgba(24,10,4,0) 100%)}
+.hpic figcaption{position:absolute;right:12px;bottom:10px;z-index:1;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:2px 8px;border-radius:6px}
+.hero .wrap{min-height:clamp(380px,46vw,520px);display:flex;align-items:center;padding-block:48px}
+.hero .wrap>div{max-width:560px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.05;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero p{font-size:17px;margin:16px 0 0;max-width:32em;color:#fff}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.flow>span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
+.flow i{font-style:normal;color:#ffb39c;margin-right:6px}
+.hero .accent{display:block;width:56px;height:5px;background:var(--brand);border-radius:3px;margin-bottom:18px}
+@media(max-width:760px){.hpic::after{background:linear-gradient(180deg,rgba(24,10,4,.35) 0%,rgba(24,10,4,.75) 55%,rgba(24,10,4,.9) 100%)}.hero .wrap{min-height:440px;align-items:flex-end}}
+</style>
+<section class="hero" id="top">
+  <figure class="hpic"><img id="himg" src="event.webp" width="1344" height="756" alt="室內體能競賽中，選手推著負重雪橇衝刺，觀眾在護欄旁加油"><figcaption data-en="Illustrative image">示意圖</figcaption></figure>
+<div class="wrap">
+  <div>
+    <span class="accent" aria-hidden="true"></span>
+    <h1 id="htitle">打造你的曼谷運動假期</h1>
+    <p id="hsub">機票住宿照你的意思走，運動、賽事與恢復交給雄獅。只要在預約的體驗時間到場，其他時間都是你的。</p>
+    <div class="flow" id="hflow" aria-label="訂購步驟" data-en-label="Booking steps"><span><i data-en="Step 1">步驟 1</i><span data-en="Package">選商品</span></span><span><i data-en="Step 2">步驟 2</i><span data-en="Flight + hotel">機票＋住宿</span></span><span><i data-en="Step 3">步驟 3</i><span data-en="Core experiences">核心運動體驗</span></span><span><i data-en="Step 4">步驟 4</i><span data-en="Add-ons">自由加購</span></span></div>
+  </div>
+</div></section>
+
+<style>
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start;padding-block:56px 120px}
+@media(max-width:980px){main .wrap{grid-template-columns:1fr}}
+.step{margin-bottom:64px}
+.step h2{font-size:24px;font-weight:900;display:flex;gap:6px 12px;align-items:baseline;flex-wrap:wrap;margin-bottom:24px}
+.step h2 small{font-size:14px;font-weight:500;color:var(--mute)}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--dark);color:#fff}
+.tag.req{background:var(--brand);color:#fff}
+.sub{color:var(--mute);margin:-12px 0 24px;font-size:15px}
+.grp{font-size:14px;font-weight:700;margin:32px 0 12px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{position:relative;display:block;border:2px solid var(--line);border-radius:12px;padding:20px;cursor:pointer;background:var(--bg);transition:border-color .15s}
+.card:hover{border-color:var(--mute)}
+.card input{position:absolute;opacity:0;pointer-events:none}
+.card:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,var(--bg))}
+.card:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
+.card .lv{font-size:13px;font-weight:700;color:var(--brand-d)}
+.card .nm{font-family:"Archivo";font-stretch:110%;font-weight:800;font-size:19px;line-height:1.2;margin-top:4px}
+.card .zh{font-size:15px;font-weight:700;margin-top:2px}
+.card .who{font-size:14px;color:var(--mute);margin-top:10px}
+.card .pr{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.card .pr b{font-family:"Archivo";font-size:18px}
+.card.sm{padding:16px 18px}
+.card .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ev{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-size:15px}
+.ev b{color:var(--brand-d)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:8px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.field input,.field select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px}
+.stepper{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden;min-height:46px}
+.stepper button{width:46px;border:0;background:var(--soft);font-size:20px;cursor:pointer}
+.stepper output{flex:1;display:grid;place-items:center;font-weight:700}
+</style>
+<main id="booking"><div class="wrap">
+<div>
+  <section class="step" aria-labelledby="s1">
+    <h2 id="s1"><span data-en="Choose your package">選擇運動旅遊商品</span> <small id="s1sub">依你的運動目的挑選等級</small></h2>
+    <div class="cards" id="evCards"></div>
+    <div class="cards" id="neCards"></div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <h2 id="s2"><span data-en="Flights and hotel">選擇機票與住宿</span> <small data-en="Live pricing by date">依日期即時報價</small></h2>
+    <p class="sub" data-en="Prices are per person. Flights and hotels are sample options.">每人價格。航班與飯店為示意選項。</p>
+    <div class="ev" id="evInfo"></div>
+    <div class="fields">
+      <div class="field"><label for="date" data-en="Departure date">出發日期</label><input type="date" id="date"></div>
+      <div class="field"><label id="nlab" data-en="Nights">住宿晚數</label><div class="stepper" role="group" aria-labelledby="nlab"><button type="button" id="nMinus" aria-label="減少一晚" data-en-label="One night fewer">−</button><output id="nights" aria-live="polite">4 晚</output><button type="button" id="nPlus" aria-label="增加一晚" data-en-label="One night more">＋</button></div></div>
+      <div class="field"><label for="pax" data-en="Travellers">旅客人數</label><select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="grp" data-en="Flights">航班</div>
+    <div class="cards" id="flights"></div>
+    <div class="grp" data-en="Hotel">住宿</div>
+    <div class="cards" id="hotels"></div>
+  </section>
+
+<style>
+.core{border:2px solid var(--brand);border-radius:14px;overflow:hidden}
+.core .hd{background:var(--brand);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.core .hd b{font-size:18px}
+.core .hd span{font-family:"Archivo";font-weight:800;font-size:20px}
+.core ul{list-style:none;margin:0;padding:8px 18px 14px}
+.core li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.core li:last-child{border-bottom:0}
+.core li svg{flex:none;margin-top:3px}
+.core li small{display:block;color:var(--mute);font-size:14px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:14px 18px}
+.chk{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;min-height:44px}
+.chk:has(input:checked){border-color:var(--brand)}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand);flex:none}
+.chk small{display:block;color:var(--mute);font-size:14px}
+.warn{margin:0 18px 14px;font-size:14px;font-weight:700;color:var(--brand-d)}
+.lock{font-size:14px;color:var(--mute);padding:0 18px 14px;margin:0}
+.adds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.chk{padding:14px 16px}
+.chk .pz{margin-left:auto;font-family:"Archivo";font-weight:700;white-space:nowrap}
+.chk.off{opacity:.5;cursor:not-allowed}
+</style>
+  <section class="step" aria-labelledby="s3">
+    <h2 id="s3"><span data-en="Core sports experiences">核心運動體驗</span> <span class="tag req" data-en="Included">必含</span> <small data-en="In every package, so it is never just flight + hotel">每份套裝都包含，確保這不只是機加酒</small></h2>
+    <div class="core" id="core"></div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <h2 id="s4"><span data-en="Optional add-ons">自由加購</span> <span class="tag" data-en="Optional">選購</span> <small data-en="Mix and match; prices per person">依興趣自由搭配，價格為每人</small></h2>
+    <div class="adds" id="adds"></div>
+  </section>
+
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scroll-snap-type:x mandatory}
+.days button{flex:none;scroll-snap-align:start;min-height:56px;min-width:92px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;padding:6px 14px;text-align:left;line-height:1.25}
+.days button b{display:block;font-family:"Archivo";font-weight:800}
+.days button span{font-size:13px;color:var(--mute)}
+.days button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff}
+.days button[aria-pressed=true] span{color:#fff}
+.dayhd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.dayhd h3{font-size:20px;font-weight:900}
+.dayhd span{font-size:14px;color:var(--mute)}
+.it{list-style:none;margin:0;padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.it li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.it li:last-child{border-bottom:0}
+.it time{font-family:"Archivo";font-weight:800;font-size:16px}
+.it small{display:block;color:var(--mute);font-size:14px}
+.it em{font-style:normal;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:8px;white-space:nowrap;vertical-align:2px}
+.k-core{background:var(--brand);color:#fff}
+.k-add{background:var(--sky);color:#fff}
+.k-trip{background:var(--line);color:var(--ink)}
+.itnote{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+  <section class="step" id="itin" aria-labelledby="s5">
+    <h2 id="s5"><span data-en="Sample itinerary">參考行程</span> <small data-en="HYROX Bangkok, 6 days 5 nights, for a Challenger racer">HYROX Bangkok 6 天 5 夜，以 Challenger 參賽者為例</small></h2>
+    <div class="days" id="days" role="group" aria-label="選擇日期" data-en-label="Choose a day"></div>
+    <div class="dayhd"><h3 id="dtitle"></h3><span id="ddate"></span></div>
+    <ol class="it" id="dlist"></ol>
+    <p class="itnote" data-en="Tags: Flight + hotel is step 2, Core is included in the package, Add-on is optional. Sample itinerary; times shift with each racer's wave.">標籤說明：「機加酒」屬步驟 2，「核心」為套裝必含，「加購」可自由選。範例行程，實際時間依各自的參賽 wave 調整。</p>
+  </section>
+</div>
+
+<style>
+.sum{position:sticky;top:20px;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--bg)}
+.sum .hd{background:var(--dark);color:#fff;padding:16px 20px}
+.sum .hd small{display:block;color:#c9c2b7;font-size:13px}
+.sum .hd b{font-size:19px}
+.sum dl{margin:0;padding:12px 20px}
+.sum .ln{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.sum .ln dd{margin:0;font-family:"Archivo";font-weight:700;white-space:nowrap}
+.sum .ln.minor{font-size:14px;color:var(--mute);border:0;padding:2px 0 2px 12px}
+.sum .ln.minor dd{font-weight:500}
+.tot{padding:16px 20px;background:var(--soft)}
+.tot .pp{display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
+.tot .all{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;gap:8px;flex-wrap:wrap}
+.tot .all b{font-family:"Archivo";font-stretch:105%;font-weight:900;font-size:34px;color:var(--brand-d);line-height:1}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:14px 0 6px;background:var(--line)}
+.bar i{display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.cta{padding:16px 20px 20px}
+.cta button{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.cta button:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+.cta p{font-size:13px;color:var(--mute);margin:10px 0 0}
+#msg{font-size:14px;font-weight:700;color:var(--ink);margin-top:10px}
+.mbar{display:none}
+@media(max-width:980px){.sum{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--dark);color:#fff;padding:12px max(16px,4vw);justify-content:space-between;align-items:center;gap:12px}.mbar b{font-family:"Archivo";font-size:22px}.mbar a{color:#fff;font-weight:700;background:var(--brand);padding:10px 16px;border-radius:10px;text-decoration:none}}
+</style>
+<aside class="sum" id="summary" aria-labelledby="sumh">
+  <div class="hd"><small data-en="Your sports holiday">你的運動假期</small><b id="sumh">—</b></div>
+  <dl id="lines"></dl>
+  <div class="tot">
+    <div class="pp"><span data-en="Per person">每人小計</span><span id="per" class="en">—</span></div>
+    <div class="all"><span id="paxl">2 人合計</span><b id="total" aria-live="polite">—</b></div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="legend"><span style="--c:#8a8278" data-en="Flight + hotel">機票＋住宿</span><span style="--c:#ff4a1c" data-en="Core">核心體驗</span><span style="--c:#0057ff" data-en="Add-ons">加購</span></div>
+  </div>
+  <div class="cta">
+    <button type="button" id="book" data-en="Continue to book">前往預訂</button>
+    <div id="msg" role="status"></div>
+    <p data-en="Just turn up at your booked times; the rest of the trip is yours. The bar above shows how much of the price goes to sports services.">僅需在預約的體驗時間到場，其餘行程自由安排。運動體驗的收入占比顯示在上方色條。</p>
+  </div>
+</aside>
+</div></main>
+<div class="mbar" id="mbar"><span><span data-en="Total">合計</span> <b id="mtot" class="en">—</b></span><a href="#summary" id="mlink" data-en="See details">查看明細</a></div>
+
+<style>
+#runPage .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start;padding-block:56px 120px}
+#runPage .step h2+.sub{margin-top:-12px}
+#runPage h2[style]{margin-top:8px}
+@media(max-width:980px){#runPage .wrap{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:36px}
+@media(max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.facts b{display:block;font-family:"Archivo";font-stretch:110%;font-weight:900;font-size:26px;line-height:1.1;color:var(--brand-d)}
+.facts span{font-size:14px;color:var(--mute)}
+.inc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;list-style:none;padding:0;margin:0 0 36px}
+.inc li{display:flex;gap:10px;border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.inc li svg{flex:none;margin-top:3px}
+.inc small{display:block;color:var(--mute);font-size:14px}
+.tl{list-style:none;padding:0;margin:0 0 36px;border-left:3px solid var(--brand);margin-left:8px}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--brand)}
+.tl time{font-family:"Archivo";font-weight:800;font-size:17px;margin-right:10px}
+.tl small{display:block;color:var(--mute);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.vs div{padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;background:var(--soft)}
+.vs .h.us{background:var(--brand);color:#fff}
+.vs div:nth-last-child(-n+2){border-bottom:0}
+.vs div:nth-child(even){border-left:1px solid var(--line)}
+</style>
+<section id="runPage" hidden><div class="wrap">
+<div>
+  <section class="step" aria-labelledby="r1">
+    <h2 id="r1">Bangkok Run &amp; Explore <small data-en="Run, discover, refuel, capture">慢跑、探索、補給、留下紀念</small></h2>
+    <p class="sub" data-en="A Lion Travel original. Run through the old royal city and along the river at dawn with a culture guide and a pacer, then sit down to a high-protein breakfast. Done by 9am, so your day stays free. Can be booked on its own if you already have flights and a hotel.">雄獅自有商品。清晨跑過皇家古城與河岸，專業導遊講歷史、配速員帶跑，跑完吃高蛋白早餐，9 點前結束，白天行程不受影響。已訂好機票住宿的旅客也能單獨購買。</p>
+    <div class="facts">
+      <div><b>2.5–3</b><span data-en="hours, early start">小時，晨間出發</span></div>
+      <div><b>3–5</b><span data-en="km at an easy pace">公里，輕鬆配速</span></div>
+      <div><b>7–12</b><span data-en="people per small group">人精緻小團</span></div>
+      <div><b>1,290</b><span data-en="NT$ per person">NT$／人</span></div>
+    </div>
+    <h2 style="font-size:20px;margin-bottom:12px" data-en="What's included">包含內容</h2>
+    <ul class="inc" id="incl"></ul>
+    <h2 style="font-size:20px;margin-bottom:14px" data-en="On the day">當天流程</h2>
+    <ol class="tl" id="tline"></ol>
+    <h2 style="font-size:20px;margin-bottom:12px" data-en="Why not just run on your own?">為什麼不自己跑就好？</h2>
+    <div class="vs" id="vs"></div>
+  </section>
+</div>
+<aside class="sum" aria-labelledby="rsumh">
+  <div class="hd"><small data-en="Book on its own">單獨購買</small><b id="rsumh">Bangkok Run &amp; Explore</b></div>
+  <div style="padding:16px 20px">
+    <div class="fields" style="grid-template-columns:1fr;margin:0">
+      <div class="field"><label for="rdate" data-en="Date">日期</label><input type="date" id="rdate" value="2027-03-14"></div>
+      <div class="field"><label for="rroute" data-en="Route">路線</label><select id="rroute"><option value="royal" data-en="Royal Heritage Run">Royal Heritage Run 皇家古城</option><option value="china" data-en="Chinatown Discovery Run">Chinatown Discovery Run 唐人街</option><option value="river" data-en="Riverside Sunrise Run">Riverside Sunrise Run 河岸晨光</option></select></div>
+      <div class="field"><label for="rpax" data-en="People">人數</label><select id="rpax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+  </div>
+  <div class="tot">
+    <div class="pp"><span data-en="Per person">每人</span><span class="en">NT$1,290</span></div>
+    <div class="all"><span id="rpaxl">2 人合計</span><b id="rtotal" aria-live="polite">NT$2,580</b></div>
+  </div>
+  <div class="cta">
+    <button type="button" id="rbook" data-en="Book this run">預約這一團</button>
+    <div id="rmsg" role="status"></div>
+    <p data-en="Meet at 06:30. Runs go ahead with at least 7 people; below that we offer another date (sample rule).">集合時間 06:30。7 人成團，未成團會在出發前通知改期（示意規則）。</p>
+  </div>
+</aside>
+</div></section>
+
+<style>
+footer{background:var(--dark);color:#d9d3c9;font-size:14px}
+footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span data-en="THAI IN MOTION｜Concept product proposal, Lion Travel Thailand Sports DMC">THAI IN MOTION 泰有動力｜雄獅泰國分公司 Sports DMC 商品提案示意</span><span data-en="Race: HYROX Bangkok 2027, 11–14 Feb, BITEC">賽事資訊：HYROX Bangkok 2027，2/11–2/14，BITEC</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+let li=0;
+const L=x=>Array.isArray(x)?x[li]:x;
+const nt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
+const ok='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#ff4a1c"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const U={
+ fit:['適合：','For: '],core:['核心體驗 ','Core '],from:[' 起',' from'],night:[' 晚',' nights'],ppn:['，每人每晚',', per person per night'],
+ pick:['以下四項任選兩項（必選，不可全部取消）','Pick any two of these four (required)'],
+ pickWarn:['請剛好選擇兩項核心體驗（目前 %n 項）','Choose exactly two core experiences (%n selected)'],
+ inCore:['已包含在核心體驗','Already in your core experiences'],
+ evInfo:['<b>賽事日期</b><span>HYROX Bangkok 2027・2/11–2/14・BITEC 曼谷國際貿易展覽中心</span>','<b>Race dates</b><span>HYROX Bangkok 2027 · 11–14 Feb · BITEC, Bangkok</span>'],
+ trip:['機票＋住宿','Flight + hotel'],coreL:['核心運動體驗（必含）','Core experiences (included)'],adds:['自由加購（%n 項）','Add-ons (%n)'],dep:['出發日期','Departure'],
+ paxTot:['%n 人合計','Total for %n'],needPick:['請先在步驟 3 選好兩項核心體驗','Choose two core experiences in step 3 first'],
+ booked:['這是提案示意頁面，不會送出訂單。正式版會在此進入付款與旅客資料流程。','This is a concept page, so no order is sent. The real site would continue to payment and traveller details here.'],
+ rbooked:['這是提案示意頁面，不會送出預約。','This is a concept page, so no booking is sent.'],
+ day:['Day ','Day ']
+};
+const u=(k,n)=>L(U[k]).replace('%n',n);
+
+const P=[
+ {id:'e1',ev:1,lv:'Event L1',nm:'HYROX Explorer',zh:['觀賽體驗之旅','Spectator trip'],who:['觀賽者與同行親友','Spectators, friends and family'],core:4000,items:[
+  ['HYROX 觀賽門票','HYROX spectator ticket','現場為選手加油','Cheer your athlete on site'],
+  ['行李寄放服務','Bag storage','賽事當天不用拖著行李','No luggage to carry on race day'],
+  ['泰拳文化體驗','Muay Thai taster','入門體驗課，初學者友善','Beginner-friendly intro class'],
+  ['曼谷文化觀光體驗','Bangkok culture tour','不必整趟繞著賽程轉','A holiday of your own, not just the race']]},
+ {id:'e2',ev:1,lv:'Event L2',nm:'HYROX Challenger',zh:['參賽挑戰之旅','Race trip'],who:['一般參賽選手','Race participants'],core:12000,items:[
+  ['參賽名額或報名協助','Race entry or registration help','已有參賽資格可改為後勤版','Already entered? Take the logistics-only version'],
+  ['賽事接駁','Race-day shuttle','飯店往返 BITEC','Hotel to BITEC and back'],
+  ['雄獅專屬運動補給包','Lion race fuel pack','電解質、能量補給','Electrolytes and energy'],
+  ['賽後運動按摩','Post-race sports massage','比完立刻恢復','Recover as soon as you finish']]},
+ {id:'e3',ev:1,lv:'Event L3',nm:'HYROX Pro',zh:['專業備賽之旅','Pro race-prep trip'],who:['重視備賽品質的選手','Athletes serious about preparation'],core:22000,items:[
+  ['L2 全部核心服務','All L2 core services','名額、接駁、補給、按摩','Entry, shuttle, fuel, massage'],
+  ['合作健身房多日套票','Multi-day partner gym pass','賽前持續訓練','Keep training before race day'],
+  ['賽前專項訓練安排','Race-specific prep sessions','熟悉賽道與器材','Get used to the stations and kit'],
+  ['專業營養規劃與餐飲踩點','Nutrition plan and vetted meals','吃對再上場','Eat right before you race'],
+  ['賽後高階恢復服務','Advanced recovery','進階恢復療程','In-depth recovery treatments']]},
+ {id:'n1',lv:'Non-Event L1',nm:'FIT Sports Explorer',zh:['運動探索自由行','Sports explorer'],who:['一般自由行與運動愛好者','Independent travellers who like to move'],core:3000,pick:1},
+ {id:'n2',lv:'Non-Event L2',nm:'Sports Lifestyle Escape',zh:['運動生活假期','Active lifestyle holiday'],who:['想結合運動、健康與度假','Fitness, wellness and a holiday in one'],core:9000,items:[
+  ['L1 核心運動體驗','L1 core experiences','健身房、文化慢跑、泰拳、水上任選','Pick from gym, culture run, Muay Thai, water sports'],
+  ['特色運動課程組合','Signature class bundle','瑜伽、海灘 Bootcamp、SUP 等','Yoga, beach bootcamp, SUP and more'],
+  ['健康餐飲與度假體驗','Healthy dining and resort time','合作健康餐廳、泰式按摩','Partner healthy restaurants, Thai massage']]},
+ {id:'n3',lv:'Non-Event L3',nm:'Sports Training Camp',zh:['專業運動訓練營','Training camp'],who:['有明確訓練目標的旅客','Travellers with a clear training goal'],core:25000,from:1,items:[
+  ['身體狀態評估','Fitness assessment','出發前完成','Done before you fly'],
+  ['專業訓練計畫','Personal training plan','依目標量身規劃','Built around your goal'],
+  ['合作訓練營與教練課程','Partner camp and coaching','普吉等地專業營地','Pro camps in Phuket and beyond'],
+  ['健康營養餐飲','Nutrition-focused meals','訓練期間三餐規劃','Three planned meals a day'],
+  ['專業恢復服務','Recovery services','按摩與恢復療程','Massage and recovery sessions']]}
+];
+const PICK=[['gym','合作健身房多日套票','Multi-day partner gym pass','到館即用','Just show up and train'],['run','Bangkok Run & Explore 文化慢跑','Bangkok Run & Explore culture run','清晨皇家古城，含早餐與攝影','Dawn run through the old royal city, breakfast and photos'],['muay','泰拳文化體驗','Muay Thai taster','入門體驗課','Beginner intro class'],['water','初階水上運動體驗','Beginner water sports','SUP 或浮潛，含交通裝備','SUP or snorkelling, transport and gear included']];
+const F=[['br','長榮航空 直飛','EVA Air nonstop','早班去、午班回','Morning out, midday back',8500],['lc','廉價航空 直飛','Low-cost nonstop','含 20kg 托運行李','20 kg checked bag included',6200]];
+const H=[['fit','運動友善飯店','Fitness-friendly hotel','館內健身房、可冷藏補給','On-site gym, fridge for your fuel',1100],['bt','精品飯店','Boutique hotel','河岸景觀、含早餐','River views, breakfast included',1800],['ec','平價商旅','Budget hotel','近 BTS 捷運站','Near a BTS station',750]];
+const A=[['gym','健身房 3 日套票','3-day gym pass',1200],['run','Bangkok Run & Explore','Bangkok Run & Explore',1290],['muay','泰拳體驗課','Muay Thai class',850],['mas','運動按摩','Sports massage',1100],['sup','夕陽 SUP','Sunset SUP',1500],['meal','健康餐飲','Healthy meal',350],['wake','初階纜繩滑水','Beginner cable wakeboarding',1800],['photo','個人攝影升級','Personal photo upgrade',490],['snork','浮潛體驗','Snorkelling trip',1600]];
+const t2=(r,i)=>r[i+li];
+
+const S={p:'e1',f:'br',h:'fit',n:4,x:2,pk:['gym','run'],ad:[]};
+let ready=0;
+const prod=()=>P.find(q=>q.id===S.p);
+const card=(name,val,on,html,cls='')=>`<label class="card ${cls}"><input type="radio" name="${name}" value="${val}" id="${name}-${val}" ${on?'checked':''}>${html}</label>`;
+
+function drawProducts(){
+ const mk=p=>card('prod',p.id,S.p===p.id,`<div class="lv">${p.lv}</div><div class="nm">${p.nm}</div><div class="zh">${L(p.zh)}</div><div class="who">${u('fit')}${L(p.who)}</div><div class="pr">${u('core')}<b class="en">${nt(p.core)}</b>${p.from?u('from'):''}</div>`);
+ $('evCards').innerHTML=P.filter(p=>p.ev).map(mk).join('');
+ $('neCards').innerHTML=P.filter(p=>!p.ev).map(mk).join('');
+ $('flights').innerHTML=F.map(f=>card('flight',f[0],S.f===f[0],`<div class="row"><b>${t2(f,1)}</b><span class="en">${nt(f[5])}</span></div><div class="who">${t2(f,3)}</div>`,'sm')).join('');
+ $('hotels').innerHTML=H.map(h=>card('hotel',h[0],S.h===h[0],`<div class="row"><b>${t2(h,1)}</b><span class="en">${nt(h[5])}</span></div><div class="who">${t2(h,3)}${u('ppn')}</div>`,'sm')).join('');
+}
+
+function drawCore(){
+ const p=prod();
+ let body;
+ if(p.pick){
+  body=`<p class="lock">${u('pick')}</p><div class="pick">${PICK.map(k=>`<label class="chk"><input type="checkbox" id="pk-${k[0]}" value="${k[0]}" ${S.pk.includes(k[0])?'checked':''}><span><b>${t2(k,1)}</b><small>${t2(k,3)}</small></span></label>`).join('')}</div>${S.pk.length!==2?`<p class="warn">${u('pickWarn',S.pk.length)}</p>`:''}`;
+ }else{
+  body=`<ul>${p.items.map(i=>`<li>${ok}<span><b>${t2(i,0)}</b><small>${t2(i,2)}</small></span></li>`).join('')}</ul>`;
+ }
+ $('core').innerHTML=`<div class="hd"><b>${p.nm}｜${L(p.zh)}</b><span>${nt(p.core)}${p.from?u('from'):''}</span></div>${body}`;
+}
+
+function inCore(){
+ const p=prod();
+ if(p.pick)return S.pk;
+ return {e1:['muay'],e2:['mas'],e3:['mas','gym']}[p.id]||[];
+}
+
+function drawAdds(){
+ const c=inCore();
+ S.ad=S.ad.filter(a=>!c.includes(a));
+ $('adds').innerHTML=A.map(a=>{const off=c.includes(a[0]);return`<label class="chk ${off?'off':''}"><input type="checkbox" id="ad-${a[0]}" value="${a[0]}" ${S.ad.includes(a[0])?'checked':''} ${off?'disabled':''}><span><b>${t2(a,1)}</b>${off?`<small>${u('inCore')}</small>`:''}</span><span class="pz">+${nt(a[3])}</span></label>`}).join('');
+}
+
+function drawTrip(){
+ const p=prod(),d=$('date');
+ if(p.ev){
+  $('evInfo').hidden=false;$('evInfo').innerHTML=u('evInfo');
+  d.min='2027-02-07';d.max='2027-02-13';
+  if(!d.value||d.value<d.min||d.value>d.max)d.value='2027-02-10';
+  if(S.n<3)S.n=3;
+ }else{
+  $('evInfo').hidden=true;d.min='';d.max='';
+  if(!d.value)d.value='2027-03-14';
+ }
+ if(p.id==='n3'&&S.n<5)S.n=5;
+ $('nights').textContent=S.n+u('night');
+}
+
+function calc(){
+ const p=prod(),f=F.find(x=>x[0]===S.f),h=H.find(x=>x[0]===S.h);
+ const trip=f[5]+h[5]*S.n;
+ const adds=S.ad.map(a=>A.find(x=>x[0]===a));
+ const addSum=adds.reduce((s,a)=>s+a[3],0);
+ const per=trip+p.core+addSum;
+ $('sumh').textContent=`${p.nm}｜${S.n}${u('night')}`;
+ const d=$('date').value;
+ let html=`<div class="ln"><dt>${u('trip')}</dt><dd>${nt(trip)}</dd></div>
+  <div class="ln minor"><dt>${t2(f,1)}</dt><dd>${nt(f[5])}</dd></div>
+  <div class="ln minor"><dt>${t2(h,1)} × ${S.n}${u('night')}</dt><dd>${nt(h[5]*S.n)}</dd></div>
+  <div class="ln"><dt>${u('coreL')}</dt><dd>${nt(p.core)}</dd></div>
+  <div class="ln"><dt>${u('adds',adds.length)}</dt><dd>${nt(addSum)}</dd></div>`;
+ html+=adds.map(a=>`<div class="ln minor"><dt>${t2(a,1)}</dt><dd>${nt(a[3])}</dd></div>`).join('');
+ if(d)html+=`<div class="ln minor"><dt>${u('dep')}</dt><dd>${d.replace(/-/g,'/')}</dd></div>`;
+ $('lines').innerHTML=html;
+ $('per').textContent=nt(per)+(p.from?u('from'):'');
+ $('paxl').textContent=u('paxTot',S.x);
+ $('total').textContent=nt(per*S.x);
+ $('mtot').textContent=nt(per*S.x);
+ const w=v=>(v/per*100).toFixed(1)+'%';
+ $('bar').innerHTML=`<i style="width:${w(trip)};background:#8a8278"></i><i style="width:${w(p.core)};background:#ff4a1c"></i><i style="width:${w(addSum)};background:#0057ff"></i>`;
+ const bad=p.pick&&S.pk.length!==2;
+ $('book').disabled=bad;
+ $('msg').textContent=bad?u('needPick'):'';
+}
+
+function save(){if(ready)window.claude?.hot?.snapshot?.(()=>({...S,d:$('date').value,li}));}
+function all(){drawProducts();drawTrip();drawCore();drawAdds();calc();save();}
+
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='prod'){S.p=t.value;S.ad=[];all();return;}
+ if(t.name==='flight'){S.f=t.value;calc();save();return;}
+ if(t.name==='hotel'){S.h=t.value;calc();save();return;}
+ if(t.id==='pax'){S.x=+t.value;calc();save();return;}
+ if(t.id==='date'){calc();save();return;}
+ if(t.id.startsWith('pk-')){S.pk=t.checked?[...S.pk,t.value]:S.pk.filter(v=>v!==t.value);drawCore();drawAdds();calc();save();$('pk-'+t.value)?.focus();return;}
+ if(t.id.startsWith('ad-')){S.ad=t.checked?[...S.ad,t.value]:S.ad.filter(v=>v!==t.value);calc();save();return;}
+});
+$('nMinus').onclick=()=>{const p=prod();const min=p.id==='n3'?5:p.ev?3:2;if(S.n>min){S.n--;$('nights').textContent=S.n+u('night');calc();save();}};
+$('nPlus').onclick=()=>{if(S.n<14){S.n++;$('nights').textContent=S.n+u('night');calc();save();}};
+$('book').onclick=()=>{$('msg').textContent=u('booked');};
+
+/* itinerary */
+const K={t:['k-trip',['機加酒','Flight + hotel']],c:['k-core',['核心','Core']],a:['k-add',['加購','Add-on']]};
+const D=[
+ {d:['2/11（四）','Thu 11 Feb'],t:['抵達曼谷與賽前準備','Arrive and get race-ready'],s:[
+  ['07:30',['桃園機場集合','Meet at Taoyuan Airport'],['',''],'t'],
+  ['09:45',['長榮 BR201 直飛曼谷','EVA Air BR201 to Bangkok'],['12:50 抵達素萬那普機場','Land at Suvarnabhumi 12:50'],'t'],
+  ['14:15',['專車前往飯店並入住','Private coach to the hotel, check in'],['Sama Lakeview Asoke，房內有冰箱可存放補給','Sama Lakeview Asoke, with an in-room fridge for race fuel'],'t'],
+  ['16:30',['HYROX 賽前說明會','HYROX race briefing'],['交通、比賽規則、集合點與緊急聯絡方式','Transport, rules, meeting points and emergency contacts'],'c'],
+  ['17:00',['Benjakiti 公園輕鬆跑','Easy run in Benjakiti Park'],['長途飛行後活動身體','Shake out the flight'],''],
+  ['18:00',['歡迎晚餐','Welcome dinner'],['Terminal 21 的 MK 泰式涮涮鍋，熟悉口味，也有素食選擇','MK Thai hot pot at Terminal 21: familiar food, vegetarian options'],'']]},
+ {d:['2/12（五）','Fri 12 Feb'],t:['HYROX 比賽日一','HYROX race day 1'],s:[
+  ['06:00',['飯店早餐','Breakfast at the hotel'],['',''],''],
+  ['06:15',['依 wave 時間分梯專車前往 BITEC','Coaches to BITEC by start wave'],['早、中、晚三梯出發','Early, mid and late departures'],'c'],
+  ['08:00',['報到與暖身','Check-in and warm-up'],['',''],''],
+  [['全天','All day'],['比賽與為隊友加油','Race and cheer your team'],['午餐為預訂餐盒或場館餐點','Pre-ordered lunch boxes or venue food'],'c'],
+  [['晚間','Evening'],['分兩梯專車回飯店','Two coaches back to the hotel'],['18:00 與 20:30 各一班，於 Terminal 21 用餐','18:00 and 20:30, dinner at Terminal 21'],'c']]},
+ {d:['2/13（六）','Sat 13 Feb'],t:['HYROX 比賽日二：雙人賽','HYROX race day 2: doubles'],s:[
+  ['06:15',['專車前往 BITEC','Coach to BITEC'],['',''],'c'],
+  [['全天','All day'],['Pro Doubles、Mixed Doubles 等團體賽與加油','Pro Doubles, Mixed Doubles and cheering'],['',''],''],
+  [['賽後','After racing'],['賽後運動按摩','Post-race sports massage'],['比完立刻放鬆','Loosen up straight away'],'c'],
+  ['21:00',['慶功晚宴','Celebration dinner'],['Ballad Riverside 河岸餐廳與頂樓酒吧','Ballad Riverside restaurant and rooftop bar'],'']]},
+ {d:['2/14（日）','Sun 14 Feb'],t:['恢復日','Recovery day'],s:[
+  [['上午','Morning'],['悠閒早餐','Slow breakfast'],['睡飽再出門','Sleep in first'],''],
+  ['11:00',['SO/SPA 恢復療程','Recovery treatment at SO/SPA'],['',''],'a'],
+  ['13:00',['健康午餐','Healthy lunch'],['Dusit Thani 的 Pavilion 餐廳','Pavilion at Dusit Thani'],''],
+  ['14:00',['泰式草藥球工作坊','Thai herbal compress workshop'],['學做賽後熱敷用的草藥球','Make the herbal balls used for post-race warm compresses'],'a'],
+  ['16:00',['Benjakiti、Lumphini 公園恢復散步','Recovery walk in Benjakiti and Lumphini parks'],['',''],''],
+  ['18:00',['晚餐','Dinner'],['Lake \u2019n Park','Lake \u2019n Park'],'']]},
+ {d:['2/15（一）','Mon 15 Feb'],t:['探索曼谷','Discover Bangkok'],s:[
+  ['09:30',['大皇宮','Grand Palace'],['需穿著過膝褲裙、有袖上衣','Dress code: covered knees and shoulders'],''],
+  ['11:30',['午餐','Lunch'],['Supanniga Eating Room，眺望鄭王廟的河岸泰菜','Supanniga Eating Room, Thai food with a view of Wat Arun'],''],
+  ['13:00',['臥佛寺與傳統足部按摩','Wat Pho and a traditional foot massage'],['',''],'a'],
+  ['15:00',['搭渡船過河參觀鄭王廟','Ferry across to Wat Arun'],['可加租傳統服裝拍照','Rent traditional dress for photos if you like'],''],
+  ['17:30',['ICONSIAM','ICONSIAM'],['Tok Sen 木槌按摩、晚餐與逛街','Tok Sen mallet massage, dinner and shopping'],'a']]},
+ {d:['2/16（二）','Tue 16 Feb'],t:['返回台灣','Fly home'],s:[
+  ['08:00',['退房，專車前往機場','Check out, coach to the airport'],['',''],'t'],
+  ['12:45',['長榮 BR212 返台','EVA Air BR212 to Taipei'],['17:15 抵達桃園機場','Land at Taoyuan 17:15'],'t']]}
+];
+let day=0;
+function drawDay(){
+ $('days').innerHTML=D.map((x,i)=>`<button type="button" id="day-${i}" aria-pressed="${i===day}"><b>Day ${i+1}</b><span>${L(x.d).split('（')[0]}</span></button>`).join('');
+ const x=D[day];
+ $('dtitle').textContent=`Day ${day+1}｜${L(x.t)}`;$('ddate').textContent=L(x.d);
+ $('dlist').innerHTML=x.s.map(s=>`<li><time>${L(s[0])}</time><span><b>${L(s[1])}</b>${s[3]?`<em class="${K[s[3]][0]}">${L(K[s[3]][1])}</em>`:''}${L(s[2])?`<small>${L(s[2])}</small>`:''}</span></li>`).join('');
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.id.split('-')[1];drawDay();$('day-'+day).focus();});
+
+/* culture run */
+const INC=[['專業文化導遊','Culture guide','講解皇家古城、寺廟與在地歷史','Stories of the old royal city, temples and local history'],['配速員 Running Leader','Running leader','暖身、配速、跑後伸展','Warm-up, pacing and stretching'],['高蛋白健康早餐','High-protein breakfast','合作餐廳，跑完就吃','At a partner restaurant, right after the run'],['運動補給','Hydration and fuel','飲水、電解質、水果','Water, electrolytes, fruit'],['專業運動攝影','Action photography','動態照、個人照、團體照','Action, portrait and group shots'],['蛋白粉試用包','Protein samples','每人 2–3 包獨立包裝','2–3 sachets each'],['在地支援','Local support','路線踩點、天候評估、緊急應變','Scouted route, weather checks, emergency cover'],['紀念卡或電子證書','Keepsake card or e-certificate','留下這趟晨跑的紀錄','A record of your run']];
+const TL=[['06:30','集合、暖身、領取補給','Meet, warm up, collect fuel','',''],['06:45','皇家古城文化慢跑','Culture run through the old royal city','導遊與配速員隨行','With guide and pacer'],['07:15','歷史文化探索與攝影','History stops and photos','景點停留、解說、補水','Stops, stories, water'],['07:45','河岸慢跑與紀念照','Riverside run and group photo','',''],['08:15','跑後伸展與高蛋白早餐','Stretch and high-protein breakfast','發放蛋白粉與紀念品','Protein samples and keepsakes'],['09:00','解散，自由安排行程','Finish; the rest of the day is yours','','']];
+const VS=[['自己找路線','Find your own route','預先踩點的安全路線','A scouted, safe route'],['自己查歷史','Look up the history yourself','專業導遊現場講解','A guide tells the story on the spot'],['自己帶水','Carry your own water','雄獅準備運動補給','Fuel and water provided'],['自己找早餐','Hunt for breakfast','合作高蛋白早餐','High-protein breakfast booked'],['只能自拍','Selfies only','專業運動攝影','Professional action photos'],['出狀況自己處理','Sort out problems alone','在地人員支援','Local staff on hand']];
+function drawRun(){
+ $('incl').innerHTML=INC.map(i=>`<li>${ok}<span><b>${t2(i,0)}</b><small>${t2(i,2)}</small></span></li>`).join('');
+ $('tline').innerHTML=TL.map(t=>`<li><time>${t[0]}</time><b>${t2(t,1)}</b>${t[3]?`<small>${t2(t,3)}</small>`:''}</li>`).join('');
+ $('vs').innerHTML=`<div class="h">${['自己慢跑','Running alone'][li]}</div><div class="h us">Bangkok Run &amp; Explore</div>`+VS.map(v=>`<div>${t2(v,0)}</div><div>${t2(v,2)}</div>`).join('');
+ rcalc();
+}
+const rcalc=()=>{const x=+$('rpax').value;$('rpaxl').textContent=u('paxTot',x);$('rtotal').textContent=nt(1290*x);if(tab==='run')$('mtot').textContent=nt(1290*x);};
+$('rpax').onchange=rcalc;
+$('rbook').onclick=()=>{$('rmsg').textContent=u('rbooked');};
+
+/* tabs */
+const TAB={
+ event:{img:'event',alt:['室內體能競賽中，選手推著負重雪橇衝刺，觀眾在護欄旁加油','Athletes push weighted sleds in an indoor fitness race while spectators cheer'],t:['HYROX Bangkok 賽事旅遊','HYROX Bangkok race trips'],s:['專心比賽，後勤交給雄獅。報名、接駁、補給、賽後恢復一次安排好，陪你來的親友也有自己的假期。','Focus on racing and leave the logistics to Lion. Entry, shuttles, fuel and recovery are sorted, and the people who come with you get a holiday of their own.'],sub:['觀賽、參賽、專業備賽三個等級','Three levels: watch, race, race-prep']},
+ fit:{img:'fit',alt:['清晨的曼谷高樓飯店健身房，窗外是河景與天際線，旅客在划船機、壺鈴與瑜伽墊上訓練','Travellers training in a high-rise Bangkok hotel gym at dawn, with river and skyline views'],t:['泰國運動自由行','Sports holidays in Thailand'],s:['旅行不中斷訓練，也能試試平常接觸不到的運動。全年都能出發，只在預約時間到場，其餘自由安排。','Keep training while you travel, or try a sport you never get to at home. Go any time of year; show up for your booked sessions and plan the rest yourself.'],sub:['探索、生活假期、訓練營三個等級','Three levels: explore, active holiday, training camp']},
+ run:{img:'run',alt:['清晨的曼谷河岸步道，五位跑者沿著昭披耶河慢跑，對岸是寺廟','Five runners on a Bangkok riverside path at dawn, a temple across the Chao Phraya'],t:['清晨跑進曼谷老城','Run into old Bangkok at dawn'],s:['跟著導遊與配速員跑過皇家古城和河岸，跑完吃高蛋白早餐，9 點前結束，不佔用白天行程。','Run the old royal city and the riverbank with a guide and a pacer, then a high-protein breakfast. Finished by 9am, so your day stays free.'],sub:['','']}
+};
+let tab='event';
+function route(){
+ const h=location.hash.slice(1);
+ tab=TAB[h]?h:'event';
+ const T=TAB[tab];
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ $('htitle').textContent=L(T.t);const im=$('himg');if(!im.src.endsWith(T.img+'.webp'))im.src=T.img+'.webp';im.alt=L(T.alt);$('hsub').textContent=L(T.s);
+ const run=tab==='run';
+ $('hflow').hidden=run;
+ $('booking').hidden=run;$('runPage').hidden=!run;
+ $('mlink').href=run?'#rsumh':'#summary';
+ if(run){drawRun();return;}
+ $('s1sub').textContent=L(T.sub);
+ $('evCards').hidden=tab!=='event';$('neCards').hidden=tab!=='fit';$('itin').hidden=tab!=='event';
+ const p=prod();
+ if(tab==='event'&&!p.ev){S.p='e1';S.ad=[];$('date').value='';}
+ if(tab==='fit'&&p.ev){S.p='n1';S.ad=[];$('date').value='';}
+ all();drawDay();
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0);});
+
+/* language */
+function setLang(n){
+ li=n;
+ document.documentElement.lang=n?'en':'zh-Hant';
+ document.title=n?'Thai in Motion booking':'泰有動力訂購頁';
+ $('lzh').setAttribute('aria-pressed',String(!n));$('len').setAttribute('aria-pressed',String(!!n));
+ document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.zh===undefined)e.dataset.zh=e.textContent;e.textContent=n?e.dataset.en:e.dataset.zh;});
+ document.querySelectorAll('[data-en-label]').forEach(e=>{if(e.dataset.zhLabel===undefined)e.dataset.zhLabel=e.getAttribute('aria-label');e.setAttribute('aria-label',n?e.dataset.enLabel:e.dataset.zhLabel);});
+ $('msg').textContent='';$('rmsg').textContent='';
+ try{localStorage.setItem('tim-lang',n?'en':'zh');}catch(e){}
+ route();
+}
+$('lzh').onclick=()=>setLang(0);
+$('len').onclick=()=>setLang(1);
+
+function start(d){
+ if(d&&d.p){Object.assign(S,{p:d.p,f:d.f,h:d.h,n:d.n,x:d.x,pk:d.pk||S.pk,ad:d.ad||[]});if(d.d)$('date').value=d.d;}
+ let n=d&&d.li!==undefined?d.li:0;
+ if(!(d&&d.li!==undefined)){try{n=localStorage.getItem('tim-lang')==='en'?1:0;}catch(e){}}
+ $('pax').value=String(S.x);
+ ready=1;
+ setLang(n);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
