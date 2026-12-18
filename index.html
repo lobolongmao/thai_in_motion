@@ -43,7 +43,7 @@ nav a[aria-current=page]{color:var(--brand-d);font-weight:700;box-shadow:inset 0
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(max-width:600px){nav{margin-left:0;width:100%;gap:0;order:3}nav a{flex:1;text-align:center;padding:10px 4px}.lang{margin-left:auto}}
 </style>
-<div class="note" data-en="Concept page for a proposal: not a real booking system. Package prices follow the revised budget (EVA Air + Sama Lakeview, 5 nights, per person, twin share).">提案示意頁面：非真實訂購系統。套裝價依修訂後預算計算（長榮＋Sama Lakeview 5 晚，每人、雙人房）</div>
+<div class="note" data-en="Concept page for a proposal: not a real booking system. Core experiences and flight + hotel are priced separately; the reference flight + hotel is from Taiwan (EVA Air + Sama Lakeview, 5 nights, per person, twin share).">提案示意頁面：非真實訂購系統。核心體驗與機加酒分開計價；機加酒參考價以台灣出發計算（長榮＋Sama Lakeview 5 晚，每人、雙人房）</div>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="THAI IN MOTION 首頁" data-en-label="THAI IN MOTION home">
     <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#ff4a1c"/><path d="M8 24 L14 12 L19 19 L22 14 L27 24" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="9" r="2.6" fill="#fff"/></svg>
@@ -124,7 +124,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align
 
   <section class="step" aria-labelledby="s2">
     <h2 id="s2"><span data-en="Flights and hotel">選擇機票與住宿</span> <small data-en="Live pricing by date">依日期即時報價</small></h2>
-    <p class="sub" data-en="Prices are per person. The package price uses EVA Air and Sama Lakeview for 5 nights; other options change the total.">每人價格。套裝價以長榮航空與 Sama Lakeview 5 晚計算，選其他航班、飯店或晚數會即時調整總價。</p>
+    <p class="sub" data-en="Prices are per person and priced separately from the core experience. The reference from Taiwan is EVA Air + Sama Lakeview for 5 nights at market price (NT$20,500); flying from elsewhere or already booked? Choose 'book my own' and pay for the core only.">每人價格，與核心體驗分開計價。台灣出發參考組合為長榮＋Sama Lakeview 5 晚，以市價計（NT$20,500）；從其他地方出發或已訂好機酒，選「自行安排」就只付核心體驗。</p>
     <div class="ev" id="evInfo"></div>
     <div class="fields">
       <div class="field"><label for="date" data-en="Departure date">出發日期</label><input type="date" id="date"></div>
@@ -173,7 +173,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align
   <section class="step" aria-labelledby="s4">
     <h2 id="s4"><span data-en="Optional add-ons">自由加購</span> <span class="tag" data-en="Optional">選購</span> <small data-en="Mix and match; prices per person">依興趣自由搭配，價格為每人</small></h2>
     <div class="adds" id="adds"></div>
-    <div class="field" id="compBox" style="margin-top:24px;max-width:420px"><label id="clab"><span data-en="Companion package (per companion, NT$24,100)">親友同行方案（每位 NT$24,100）</span></label><div class="stepper" role="group" aria-labelledby="clab"><button type="button" id="cMinus" aria-label="減少一位親友" data-en-label="One companion fewer">−</button><output id="comp" aria-live="polite">0</output><button type="button" id="cPlus" aria-label="增加一位親友" data-en-label="One companion more">＋</button></div><p class="sub" style="margin:8px 0 0" data-en="Flight, shared room, welcome dinner and airport transfers for friends and family who come along.">給一起來的親友：機票、同房住宿、歡迎晚餐與機場接送。</p></div>
+    <div class="field" id="compBox" style="margin-top:24px;max-width:420px"><label id="clab"><span data-en="Companion package (per companion, NT$17,900)">親友同行方案（每位 NT$17,900）</span></label><div class="stepper" role="group" aria-labelledby="clab"><button type="button" id="cMinus" aria-label="減少一位親友" data-en-label="One companion fewer">−</button><output id="comp" aria-live="polite">0</output><button type="button" id="cPlus" aria-label="增加一位親友" data-en-label="One companion more">＋</button></div><p class="sub" style="margin:8px 0 0" data-en="Flight, shared room, welcome dinner and airport transfers for friends and family who come along.">給一起來的親友：機票、同房住宿、歡迎晚餐與機場接送。</p></div>
   </section>
 
 <style>
@@ -281,13 +281,13 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align
 <section id="runPage" hidden><div class="wrap">
 <div>
   <section class="step" aria-labelledby="r1">
-    <h2 id="r1">Bangkok Run &amp; Explore <small data-en="Signature Edition: run, discover, refuel, capture">Signature 版｜慢跑、探索、補給、留下紀念</small></h2>
-    <p class="sub" data-en="A Lion Travel original, shown here as the Signature Edition. Non-Event L1 and L2 include the Essential Edition, a park run with guide, pacer and water. Run through the old royal city and along the river at dawn with a culture guide and a pacer, then sit down to a high-protein breakfast. Done by 9am, so your day stays free. Can be booked on its own if you already have flights and a hotel.">雄獅自有商品，這裡介紹的是 Signature 版（Non-Event L1、L2 內含的是基本版：公園晨跑，含導覽、配速員與補水）。清晨跑過皇家古城與河岸，專業導遊講歷史、配速員帶跑，跑完吃高蛋白早餐，9 點前結束，白天行程不受影響。已訂好機票住宿的旅客也能單獨購買。</p>
+    <h2 id="r1">Bangkok Run &amp; Explore <small data-en="Run, discover, refuel">慢跑、探索、補給</small></h2>
+    <p class="sub" data-en="A Lion Travel original, included in all three sports-holiday packages (not sold on its own). Run through Benjakiti and Lumphini parks and the streets around them at dawn, with a guide who tells the neighbourhood's stories and a pacer who sets an easy pace. Done by 9am, so your day stays free.">雄獅自有商品，含在運動自由行三個等級內（不單獨販售）。清晨跑過 Benjakiti、Lumphini 公園與周邊街區，導遊沿途講解在地故事，配速員帶著輕鬆跑，9 點前結束，白天行程不受影響。</p>
     <div class="facts">
-      <div><b>2.5–3</b><span data-en="hours, early start">小時，晨間出發</span></div>
+      <div><b>2</b><span data-en="hours, early start">小時，晨間出發</span></div>
       <div><b>3–5</b><span data-en="km at an easy pace">公里，輕鬆配速</span></div>
-      <div><b>7–12</b><span data-en="people per small group">人精緻小團</span></div>
-      <div><b>1,290</b><span data-en="NT$ per person">NT$／人</span></div>
+      <div><b>7–12</b><span data-en="people per small group">人小團</span></div>
+      <div><b>L1–L3</b><span data-en="included in every sports holiday">運動自由行都包含</span></div>
     </div>
     <h2 style="font-size:20px;margin-bottom:12px" data-en="What's included">包含內容</h2>
     <ul class="inc" id="incl"></ul>
@@ -298,22 +298,13 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align
   </section>
 </div>
 <aside class="sum" aria-labelledby="rsumh">
-  <div class="hd"><small data-en="Book on its own">單獨購買</small><b id="rsumh">Bangkok Run &amp; Explore</b></div>
+  <div class="hd"><small data-en="How to join">如何參加</small><b id="rsumh">Bangkok Run &amp; Explore</b></div>
   <div style="padding:16px 20px">
-    <div class="fields" style="grid-template-columns:1fr;margin:0">
-      <div class="field"><label for="rdate" data-en="Date">日期</label><input type="date" id="rdate" value="2027-03-14"></div>
-      <div class="field"><label for="rroute" data-en="Route">路線</label><select id="rroute"><option value="royal" data-en="Royal Heritage Run">Royal Heritage Run 皇家古城</option><option value="china" data-en="Chinatown Discovery Run">Chinatown Discovery Run 唐人街</option><option value="river" data-en="Riverside Sunrise Run">Riverside Sunrise Run 河岸晨光</option></select></div>
-      <div class="field"><label for="rpax" data-en="People">人數</label><select id="rpax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-    </div>
-  </div>
-  <div class="tot">
-    <div class="pp"><span data-en="Per person">每人</span><span class="en">NT$1,290</span></div>
-    <div class="all"><span id="rpaxl">2 人合計</span><b id="rtotal" aria-live="polite">NT$2,580</b></div>
+    <p style="margin:0 0 10px" data-en="The run is part of every sports holiday package (Non-Event L1–L3). Pick a package and we book your run for one morning of your trip.">文化慢跑含在運動自由行每個等級（Non-Event L1–L3）。選好方案後，我們會幫你安排旅程中的一個早晨參加。</p>
+    <p style="margin:0;color:var(--mute);font-size:14px" data-en="Meet at 06:30 near your hotel. Water and electrolytes are provided; wear running shoes and light clothing.">06:30 在飯店附近集合，現場提供飲水與電解質；請穿跑鞋與輕便服裝。</p>
   </div>
   <div class="cta">
-    <button type="button" id="rbook" data-en="Book this run">預約這一團</button>
-    <div id="rmsg" role="status"></div>
-    <p data-en="Meet at 06:30. Runs go ahead with at least 7 people; below that we offer another date (sample rule).">集合時間 06:30。7 人成團，未成團會在出發前通知改期（示意規則）。</p>
+    <a class="btn" href="#fit" style="display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px;font-size:18px" data-en="See sports holidays">查看運動自由行方案</a>
   </div>
 </aside>
 </div></section>
@@ -381,7 +372,7 @@ const L=x=>Array.isArray(x)?x[li]:x;
 const nt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
 const ok='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#ff4a1c"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const U={
- fit:['適合：','For: '],core:['核心體驗 ','Core '],pkg:['6 天 5 夜套裝 ','6 days, 5 nights '],chosen:['已選：','Chosen: '],compL:['親友同行方案 × %n','Companion package × %n'],paxComp:['%n 位選手＋%c 位親友合計','Total for %n + %c companions'],from:[' 起',' from'],night:[' 晚',' nights'],ppn:['，每人每晚',', per person per night'],
+ fit:['適合：','For: '],core:['核心體驗 ','Core '],pkg:['核心體驗 ','Core experience '],ref:['含台灣出發機加酒約 ','With flight + hotel from Taiwan: about '],chosen:['已選：','Chosen: '],compL:['親友同行方案 × %n','Companion package × %n'],paxComp:['%n 位選手＋%c 位親友合計','Total for %n + %c companions'],from:[' 起',' from'],night:[' 晚',' nights'],ppn:['，每人每晚',', per person per night'],
  pick:['以下四項任選兩項（必選，不可全部取消）','Pick any two of these four (required)'],
  pickWarn:['請剛好選擇兩項核心體驗（目前 %n 項）','Choose exactly two core experiences (%n selected)'],
  inCore:['此等級已包含','Already included in this package'],
@@ -394,61 +385,60 @@ const U={
 };
 const u=(k,n)=>L(U[k]).replace('%n',n);
 
-const BASE=20000; /* EVA Air 12,500 + Sama Lakeview 1,500 × 5 nights: the budget's flight + hotel basis */
+const REF_FH=20500; /* reference flight + hotel from Taiwan at market price: EVA Air 12,500 + Sama Lakeview 1,600 × 5 nights */
 const P=[
- {id:'e1',ev:1,lv:'Event L1',nm:'Race Travel Essentials',zh:['參賽旅遊基本配套','Race travel essentials'],who:['已自行取得名額的選手','Athletes who already have an entry'],price:30900,items:[
-  ['BITEC 賽事接駁','BITEC race shuttles','飯店往返會場，依 wave 分梯','Hotel to venue and back, by start wave'],
+ {id:'e1',ev:1,lv:'Event L1',nm:'Race Travel Essentials',zh:['參賽旅遊基本配套','Race travel essentials'],who:['已自行取得名額的選手','Athletes who already have an entry'],price:5200,items:[
+  ['機場接送與 BITEC 賽事接駁','Airport transfers and BITEC race shuttles','飯店往返會場，依 wave 分梯','Hotel to venue and back, by start wave'],
   ['雄獅專屬運動補給包','Lion race kit','排汗衫、電解質、號碼布腰帶、涼感毛巾','Tech tee, electrolytes, race-bib belt, cooling towel'],
-  ['機場接送與 MK 歡迎晚餐','Airport transfers and MK welcome dinner','抵達當天就安排好','Sorted from the day you land'],
-  ['24 小時中文緊急支援','24-hour support in Chinese','交通、行程與突發狀況','Transport, schedule and anything unexpected'],
+  ['運動旅遊保險與 24 小時支援','Sports travel insurance and 24-hour support','中英文緊急聯繫、交通與突發狀況','Emergency contact in Chinese and English, transport and anything unexpected'],
   ['參賽名額自理','Race entry not included','已有名額的選手適用','For athletes who already have an entry']]},
- {id:'e2',ev:1,lv:'Event L2',nm:'Advanced Race Support',zh:['進階賽事支援','Advanced race support'],who:['想要參賽過程順暢的選手','Athletes who want a smooth race'],price:43900,items:[
-  ['L1 全部核心服務','All L1 core services','接駁、補給包、接送、歡迎晚餐、緊急支援','Shuttles, race kit, transfers, welcome dinner, support'],
+ {id:'e2',ev:1,lv:'Event L2',nm:'Advanced Race Support',zh:['進階賽事支援','Advanced race support'],who:['想要參賽過程順暢的選手','Athletes who want a smooth race'],price:17400,items:[
+  ['L1 全部內容','Everything in L1','接駁、補給包、保險與緊急支援','Transfers, race kit, insurance and support'],
   ['參賽名額或報名協助','Race entry or registration help','依主辦單位實際配額確認','Subject to the organizer\u2019s confirmed allocation'],
   ['賽後運動按摩','Post-race sports massage','Toksen Siprai 或臥佛寺 90 分鐘','90 minutes at Toksen Siprai or Wat Pho'],
-  ['曼谷一日文化觀光','Bangkok culture day tour','大皇宮、臥佛寺、鄭王廟渡船、Supanniga 午餐','Grand Palace, Wat Pho, Wat Arun ferry, lunch at Supanniga']]},
- {id:'e3',ev:1,lv:'Event L3',nm:'Pro Race Prep & Full Care',zh:['專業備賽與全程照護','Pro race prep and full care'],who:['重視備賽品質、追求成績的選手','Athletes serious about preparation'],price:59900,items:[
-  ['L2 核心服務升級版','Upgraded L2 core services','名額、接駁、私人專車與文化導覽','Entry, shuttles, private van and private culture tour'],
+  ['曼谷一日文化觀光','Bangkok culture day tour','大皇宮、臥佛寺、鄭王廟渡船、Supanniga 午餐','Grand Palace, Wat Pho, Wat Arun ferry, lunch at Supanniga'],
+  ['保險升級','Insurance upgrade','高強度活動附約','High-intensity activity rider']]},
+ {id:'e3',ev:1,lv:'Event L3',nm:'Pro Race Prep & Full Care',zh:['專業備賽與全程照護','Pro race prep and full care'],who:['重視備賽品質、追求成績的選手','Athletes serious about preparation'],price:27900,items:[
+  ['L2 全部內容','Everything in L2','名額、按摩、文化一日遊與保險升級','Entry, massage, culture day tour and insurance upgrade'],
   ['健身房多日套票與教練賽前課','Gym pass and coached prep session','Base Bangkok 等合作場館','At partner gyms such as Base Bangkok'],
-  ['高階恢復','Premium recovery','SO/SPA 90 分鐘＋Dusit Thani 草藥球工作坊','90 minutes at SO/SPA + Dusit Thani herbal compress workshop'],
-  ['高表現餐飲與慶功宴','Performance dining and celebration dinner','Pavilion、Lake \u2019n Park、Ballad Riverside、MK','Pavilion, Lake \u2019n Park, Ballad Riverside, MK'],
-  ['比賽日營養補給與 VIP 專員','Race-day fuel and a VIP concierge','能量膠、BCAA、乳清；工作人員 1:8','Gels, BCAAs, whey; one staff member per 8 guests']]},
- {id:'n1',lv:'Non-Event L1',nm:'Sports Travel Essentials',zh:['運動旅遊基本體驗','Sports travel essentials'],who:['一般自由行與運動愛好者','Independent travellers who like to move'],price:30900,items:[
+  ['SO/SPA 高階恢復','Premium recovery at SO/SPA','90 分鐘，取代 L2 的運動按摩','90 minutes, replacing the L2 massage'],
+  ['營養規劃與餐飲踩點','Nutrition planning and restaurant scouting','Pavilion、Lake \u2019n Park 兩餐','Two meals at Pavilion and Lake \u2019n Park']]},
+ {id:'n1',lv:'Non-Event L1',nm:'Sports Travel Essentials',zh:['運動旅遊基本體驗','Sports travel essentials'],who:['一般自由行與運動愛好者','Independent travellers who like to move'],price:6100,items:[
+  ['機場接送與活動接駁','Airport transfers and activity transport','',''],
   ['合作健身房 3 日套票','3-day partner gym pass','到館即用','Just show up and train'],
-  ['Bangkok Run & Explore 基本版','Bangkok Run & Explore Essential','Benjakiti／Lumphini 公園晨跑，含導覽、配速員與補水','Morning run in Benjakiti and Lumphini parks with guide, pacer and water'],
-  ['MK 歡迎晚餐與機場接送','MK welcome dinner and airport transfers','',''] ],
-  pickT:['初階體驗任選一項','Pick one beginner activity'],pick:[['yoga','瑜珈','Yoga','初學者友善','Beginner friendly'],['wake','Taco Lake 纜繩滑水','Cable wakeboarding at Taco Lake','含基本裝備','Basic gear included'],['sup','SUP 立槳','Stand-up paddleboarding','含基本裝備','Basic gear included']]},
- {id:'n2',lv:'Non-Event L2',nm:'Complete Sports & Leisure',zh:['完整運動與休閒體驗','Complete sports and leisure'],who:['想結合運動、健康與度假','Fitness, wellness and a holiday in one'],price:40900,items:[
-  ['L1 核心服務','L1 core services','健身房套票、Run & Explore 基本版、接送','Gym pass, Run & Explore Essential, transfers'],
-  ['健康餐飲方案','Healthy dining plan','Lake \u2019n Park、MK 與健康午餐','Lake \u2019n Park, MK and clean-eating lunches'],
+  ['Bangkok Run & Explore 文化慢跑','Bangkok Run & Explore culture run','公園晨跑，含導覽、配速員與補水','Morning park run with guide, pacer and water'],
+  ['運動旅遊保險','Sports travel insurance','','']],
+  pickT:['初階體驗任選一項','Pick one beginner activity'],pick:[['yoga','瑜珈','Yoga','初學者友善','Beginner friendly'],['bmt','泰拳初階','Beginner Muay Thai','打靶練習，不對打','Pad work, no sparring'],['wake','Taco Lake 纜繩滑水','Cable wakeboarding at Taco Lake','含基本裝備','Basic gear included'],['sup','SUP 立槳','Stand-up paddleboarding','含基本裝備','Basic gear included']]},
+ {id:'n2',lv:'Non-Event L2',nm:'Complete Sports & Leisure',zh:['完整運動與休閒體驗','Complete sports and leisure'],who:['想結合運動、健康與度假','Fitness, wellness and a holiday in one'],price:16900,items:[
+  ['L1 全部內容','Everything in L1','接駁、健身房套票、文化慢跑、保險','Transport, gym pass, culture run, insurance'],
+  ['健康餐飲方案','Healthy dining plan','Lake \u2019n Park 與健康午餐、晚餐','Lake \u2019n Park and clean-eating lunches and dinners'],
   ['泰式身心療癒','Thai body-and-mind spa','傳統泰式按摩＋精油 SPA 120 分鐘','Traditional Thai massage + aromatherapy spa, 120 minutes'],
   ['曼谷一日文化觀光','Bangkok culture day tour','大皇宮、臥佛寺、鄭王廟、Supanniga','Grand Palace, Wat Pho, Wat Arun, Supanniga']],
-  pickT:['特色課程任選一項（取代 L1 的初階體驗）','Pick one signature class (replaces the L1 beginner activity)'],pick:[['ayoga','進階瑜珈','Yoga masterclass','',''],['boot','海灘 Bootcamp','Beach bootcamp','一日行程','Day trip'],['kayak','獨木舟生態導覽','Sea kayaking eco-tour','',''],['awake','進階滑水／SUP','Advanced wakeboarding / SUP','','']]},
- {id:'n3',lv:'Non-Event L3',nm:'Sports & Wellness Retreat',zh:['運動與健康度假','Sports and wellness retreat'],who:['有明確訓練目標的旅客','Travellers with a clear training goal'],price:58900,items:[
-  ['出發前身體評估','Pre-departure fitness assessment','與台灣合作健身房，非醫療診斷','With a Taiwanese partner gym; not a medical check'],
-  ['曼谷 3 天訓練營','3-day Bangkok training camp','合格教練小班 1:6；4–5 天可加價','Qualified coaches, 1:6; 4–5 days at extra cost'],
-  ['Bangkok Run & Explore Signature 版','Bangkok Run & Explore Signature','含攝影、高蛋白早餐與贈品','With photos, high-protein breakfast and gifts'],
-  ['高階恢復與健康餐飲','Premium recovery and wellness dining','SO/SPA、草藥球工作坊、Pavilion','SO/SPA, herbal compress workshop, Pavilion'],
-  ['私人文化導覽與健康管家','Private culture tour and wellness host','24 小時專屬支援','Dedicated 24-hour support']]}
+  pickT:['特色課程任選一項（取代 L1 的初階體驗）','Pick one signature class (replaces the L1 beginner activity)'],pick:[['ayoga','進階瑜珈','Yoga masterclass','',''],['amt','泰拳課（打靶，不對打）','Muay Thai class (pad work, no sparring)','',''],['boot','海灘 Bootcamp','Beach bootcamp','一日行程','Day trip'],['kayak','獨木舟生態導覽','Sea kayaking eco-tour','',''],['awake','進階滑水／SUP','Advanced wakeboarding / SUP','','']]},
+ {id:'n3',lv:'Non-Event L3',nm:'Sports & Wellness Retreat',zh:['運動與健康度假','Sports and wellness retreat'],who:['有明確訓練目標的旅客','Travellers with a clear training goal'],price:25900,items:[
+  ['L2 全部內容','Everything in L2','健康餐飲、泰式按摩與 SPA、文化一日遊','Healthy dining, Thai massage and spa, culture day tour'],
+  ['出發前身體評估','Pre-departure fitness assessment','與客源市場合作健身房，非醫療診斷','With a home-market partner gym; not a medical check'],
+  ['曼谷 3 天訓練營','3-day Bangkok training camp','合格教練小班 1:6，取代健身房套票與特色課程','Qualified coaches, 1:6; replaces the gym pass and signature class'],
+  ['SO/SPA 客製恢復療程','Tailored recovery at SO/SPA','取代 L2 的 SPA','Replaces the L2 spa']]}
 ];
-const coreOf=p=>p.price-BASE;
-const F=[['br','長榮航空 直飛','EVA Air nonstop','團體經濟艙，套裝價以此計算','Group economy; package prices use this fare',12500],['lc','廉價航空 直飛','Low-cost nonstop','含 20kg 托運行李（示意價）','20 kg checked bag included (sample fare)',9800]];
-const H=[['fit','Sama Lakeview Asoke','Sama Lakeview Asoke','運動友善，房內冰箱可存補給；套裝價以此計算','Fitness-friendly, in-room fridge; package prices use this hotel',1500],['bt','河岸精品飯店','Riverside boutique hotel','河景、含早餐（示意價）','River views, breakfast included (sample price)',2400],['ec','平價商旅','Budget hotel','近 BTS 捷運站（示意價）','Near a BTS station (sample price)',900]];
+const coreOf=p=>p.price;
+const F=[['br','長榮航空 直飛','EVA Air nonstop','台灣出發團體經濟艙；參考價以此計算','Group economy from Taiwan; the reference price uses this fare',12500],['lc','廉價航空 直飛','Low-cost nonstop','含 20kg 托運行李（示意價）','20 kg checked bag included (sample fare)',9800],['own','自行安排機票','I will book my own flight','其他出發地或已有機票','Flying from elsewhere, or already booked',0]];
+const H=[['fit','Sama Lakeview Asoke','Sama Lakeview Asoke','運動友善，房內冰箱可存補給；參考價以此計算','Fitness-friendly, in-room fridge; the reference price uses this hotel',1600],['bt','河岸精品飯店','Riverside boutique hotel','河景、含早餐（示意價）','River views, breakfast included (sample price)',2600],['ec','平價商旅','Budget hotel','近 BTS 捷運站（示意價）','Near a BTS station (sample price)',1000],['own','自行安排住宿','I will book my own hotel','只購買核心體驗','Buy the core experience only',0]];
 /* add-ons: id, zh, en, price, products it can be added to, products that already include it */
 const ALL=['e1','e2','e3','n1','n2','n3'],EV=['e1','e2','e3'],NE=['n1','n2','n3'];
 const A=[
- ['spect','HYROX 觀賽票','HYROX spectator pass',1500,EV,[]],
- ['ban','慶功晚宴升級（Ballad Riverside）','Celebration dinner upgrade (Ballad Riverside)',3200,['e1','e2'],['e3']],
- ['media','賽事紀錄：照片＋60 秒影片','Race media: photos + 60-second reel',6400,EV,[]],
- ['logi','運動器材後勤','Sports equipment logistics',1800,ALL,[]],
- ['muay','泰拳入門課（打靶，不對打）','Muay Thai workshop (pad work, no sparring)',2200,ALL,[]],
- ['spa','泰式草藥球與 SPA','Herbal compress and spa',3600,ALL,['e3','n3']],
- ['tour','曼谷一日觀光','Bangkok day tour',3200,['e1','n1'],['e2','e3','n2','n3']],
- ['run','Run & Explore Signature 版（加一場）','Run & Explore Signature (extra session)',1290,ALL,['n3']],
- ['boat','海島包船（6 人以上）','Private island boat charter (6+ people)',6800,NE,[]],
- ['ext','芭達雅／普吉 3 天 2 夜','Pattaya / Phuket 3-day extension',17500,ALL,[]]
+ ['wel','迎賓晚宴（MK）','Welcome dinner (MK)',900,EV,[]],
+ ['spect','HYROX 觀賽票','HYROX spectator pass',1300,EV,[]],
+ ['ban','慶功宴（Ballad Riverside）','Celebration dinner (Ballad Riverside)',3000,EV,[]],
+ ['media','賽事紀錄：照片＋60 秒影片','Race media: photos + 60-second reel',5500,EV,[]],
+ ['logi','運動器材後勤','Sports equipment logistics',1600,ALL,[]],
+ ['muay','泰拳入門課（打靶，不對打）','Muay Thai workshop (pad work, no sparring)',1900,ALL,[]],
+ ['spa','泰式草藥球與 SPA','Herbal compress and spa',3300,ALL,[]],
+ ['tour','曼谷一日觀光','Bangkok day tour',2900,['e1','n1'],['e2','e3','n2','n3']],
+ ['boat','海島包船（6 人以上）','Private island boat charter (6+ people)',6200,NE,[]],
+ ['ext','芭達雅／普吉 3 天 2 夜','Pattaya / Phuket 3-day extension',16300,ALL,[]]
 ];
-const COMP=24100; /* companion package, per companion */
+const COMP=17900; /* companion package, per companion */
 const t2=(r,i)=>r[i+li];
 
 const S={p:'e1',f:'br',h:'fit',n:5,x:2,c:0,pk:{n1:'yoga',n2:'ayoga'},ad:[]};
@@ -457,7 +447,7 @@ const prod=()=>P.find(q=>q.id===S.p);
 const card=(name,val,on,html,cls='')=>`<label class="card ${cls}"><input type="radio" name="${name}" value="${val}" id="${name}-${val}" ${on?'checked':''}>${html}</label>`;
 
 function drawProducts(){
- const mk=p=>card('prod',p.id,S.p===p.id,`<img class="pic" src="p-${p.id}.webp" alt="" width="900" height="600" loading="lazy"><div class="lv">${p.lv}</div><div class="nm">${p.nm}</div><div class="zh">${L(p.zh)}</div><div class="who">${u('fit')}${L(p.who)}</div><div class="pr">${u('pkg')}<b class="en">${nt(p.price)}</b>${u('from')}</div>`);
+ const mk=p=>card('prod',p.id,S.p===p.id,`<img class="pic" src="p-${p.id}.webp" alt="" width="900" height="600" loading="lazy"><div class="lv">${p.lv}</div><div class="nm">${p.nm}</div><div class="zh">${L(p.zh)}</div><div class="who">${u('fit')}${L(p.who)}</div><div class="pr">${u('pkg')}<b class="en">${nt(p.price)}</b>${u('from')}<small style="display:block;color:var(--mute);margin-top:2px">${u('ref')}${nt(p.price+REF_FH)}</small></div>`);
  $('evCards').innerHTML=P.filter(p=>p.ev).map(mk).join('');
  $('neCards').innerHTML=P.filter(p=>!p.ev).map(mk).join('');
  $('flights').innerHTML=F.map(f=>card('flight',f[0],S.f===f[0],`<div class="row"><b>${t2(f,1)}</b><span class="en">${nt(f[5])}</span></div><div class="who">${t2(f,3)}</div>`,'sm')).join('');
@@ -558,10 +548,10 @@ const QQ={
 const WHY={
  e1:[['你已經有名額，只需要後勤','You already have an entry; you just need logistics'],['BITEC 接駁依 wave 分梯，不怕遲到','Shuttles run by start wave, so you will not be late'],['價格最入門，必要的支援都有','The entry price, with the support that matters']],
  e2:[['雄獅協助取得名額或報名','Lion helps with your entry or registration'],['賽後運動按摩，比完立刻恢復','A post-race sports massage to recover straight away'],['含曼谷文化一日遊，不只是比賽','A Bangkok culture day tour, not just the race']],
- e3:[['賽前有教練課與合作健身房','Coached prep and a partner gym before race day'],['營養規劃、比賽日補給與慶功宴','Nutrition plan, race-day fuel and a celebration dinner'],['SO/SPA 高階恢復與專屬 VIP 專員','Premium recovery at SO/SPA and a VIP concierge']],
+ e3:[['賽前有教練課與合作健身房','Coached prep and a partner gym before race day'],['營養規劃與餐飲踩點','Nutrition planning and restaurant scouting'],['SO/SPA 高階恢復','Premium recovery at SO/SPA']],
  n1:[['到館即用的健身房 3 日套票','A 3-day gym pass, just show up'],['公園晨跑有導覽、配速員與補水','Park morning run with guide, pacer and water'],['再挑一個初階活動，輕鬆入門','Plus one beginner activity of your choice']],
  n2:[['特色課程取代初階活動，更有挑戰','A signature class instead of a beginner activity'],['健康餐飲與泰式按摩、精油 SPA','Healthy meals, Thai massage and aromatherapy spa'],['含曼谷文化一日遊','A Bangkok culture day tour']],
- n3:[['出發前先做身體評估','A fitness assessment before you fly'],['曼谷 3 天教練訓練營，小班 1:6','A 3-day coached camp in Bangkok, 1:6'],['Signature 版文化慢跑與高階恢復','Signature culture run and premium recovery']]
+ n3:[['出發前先做身體評估','A fitness assessment before you fly'],['曼谷 3 天教練訓練營，小班 1:6','A 3-day coached camp in Bangkok, 1:6'],['SO/SPA 客製恢復療程','Tailored recovery at SO/SPA']]
 };
 let QA={},QS=[];
 function qFlow(){
@@ -588,16 +578,16 @@ function qResult(){
  const r=qRec();
  if(r==='comp'){
   const n=+QA.cnum;
-  $('qb').innerHTML=`<div class="rec"><img src="p-e1.webp" alt="" width="900" height="600"><div class="lv">${li?'Companion package':'親友同行方案'}</div><div class="nm">${li?'Come along with your racer':'跟選手一起出發'}</div><div class="pr">${li?'Per companion ':'每位 '}<b>${nt(COMP)}</b></div><ul><li>${li?'Book it on the same order as your racer\u2019s package':'和選手的套裝訂在同一筆訂單'}</li><li>${li?'Flight, shared room, welcome dinner and airport transfers':'含機票、同房住宿、歡迎晚餐與機場接送'}</li><li>${li?'Add a spectator pass and a Bangkok day tour if you like':'可再加購觀賽票與曼谷一日觀光'}</li></ul></div><div class="foot"><button type="button" class="linkbtn" id="qAgain">${li?'Start again':'重新作答'}</button><button type="button" class="btn" id="qApply">${li?`Add ${n} companion${n>1?'s':''} to an Event L2 order`:`以 Event L2 加 ${n} 位親友試算`}</button></div>`;
+  $('qb').innerHTML=`<div class="rec"><img src="p-e1.webp" alt="" width="900" height="600"><div class="lv">${li?'Companion package':'親友同行方案'}</div><div class="nm">${li?'Come along with your racer':'跟選手一起出發'}</div><div class="pr">${li?'Per companion ':'每位 '}<b>${nt(COMP)}</b></div><ul><li>${li?'Book it on the same order as your racer\u2019s package':'和選手的套裝訂在同一筆訂單'}</li><li>${li?'Flight, shared room and airport transfers':'含機票、同房住宿與機場接送'}</li><li>${li?'Add dinners, a spectator pass and a day tour if you like':'可再加購晚宴、觀賽票與曼谷一日觀光'}</li></ul></div><div class="foot"><button type="button" class="linkbtn" id="qAgain">${li?'Start again':'重新作答'}</button><button type="button" class="btn" id="qApply">${li?`Add ${n} companion${n>1?'s':''} to an Event L2 order`:`以 Event L2 加 ${n} 位親友試算`}</button></div>`;
  }else{
   const p=P.find(q=>q.id===r);
-  $('qb').innerHTML=`<div class="rec"><img src="p-${p.id}.webp" alt="" width="900" height="600"><div class="lv">${li?'We suggest':'推薦你'}・${p.lv}</div><div class="nm">${L(p.zh)}</div><div class="pr">${u('pkg')}<b>${nt(p.price)}</b>${u('from')}</div><ul>${WHY[r].map(w=>`<li>${L(w)}</li>`).join('')}</ul></div><div class="foot"><button type="button" class="linkbtn" id="qAgain">${li?'Start again':'重新作答'}</button><button type="button" class="btn" id="qApply">${li?'Use this package':'套用這個方案'}</button></div>`;
+  $('qb').innerHTML=`<div class="rec"><img src="p-${p.id}.webp" alt="" width="900" height="600"><div class="lv">${li?'We suggest':'推薦你'}・${p.lv}</div><div class="nm">${L(p.zh)}</div><div class="pr">${u('pkg')}<b>${nt(p.price)}</b>${u('from')}<small style="display:block">${u('ref')}${nt(p.price+REF_FH)}</small></div><ul>${WHY[r].map(w=>`<li>${L(w)}</li>`).join('')}</ul></div><div class="foot"><button type="button" class="linkbtn" id="qAgain">${li?'Start again':'重新作答'}</button><button type="button" class="btn" id="qApply">${li?'Use this package':'套用這個方案'}</button></div>`;
  }
  $('qApply').focus();
 }
 let pendingScroll=null;
 function applyPlan(t,pid,o={}){
- S.p=pid;S.ad=o.ad||[];S.c=o.c||0;if(o.x){S.x=o.x;$('pax').value=String(o.x);}
+ S.p=pid;S.ad=o.ad||[];S.c=o.c||0;S.f='br';S.h='fit';if(o.x){S.x=o.x;$('pax').value=String(o.x);}
  if(o.pk)Object.assign(S.pk,o.pk);
  pendingScroll=o.to||'s3';
  const want='#'+t+'/'+pid;
@@ -670,7 +660,7 @@ const D=[
   ['14:15',['專車前往飯店並入住','Private coach to the hotel, check in'],['Sama Lakeview Asoke，房內有冰箱可存放補給','Sama Lakeview Asoke, with an in-room fridge for race fuel'],'t'],
   ['16:30',['HYROX 賽前說明會','HYROX race briefing'],['交通、比賽規則、集合點與緊急聯絡方式','Transport, rules, meeting points and emergency contacts'],'c'],
   ['17:00',['Benjakiti 公園輕鬆跑','Easy run in Benjakiti Park'],['長途飛行後活動身體','Shake out the flight'],''],
-  ['18:00',['歡迎晚餐','Welcome dinner'],['Terminal 21 的 MK 泰式涮涮鍋，熟悉口味，也有素食選擇','MK Thai hot pot at Terminal 21: familiar food, vegetarian options'],'c']]},
+  ['18:00',['迎賓晚宴','Welcome dinner'],['Terminal 21 的 MK 泰式涮涮鍋，熟悉口味，也有素食選擇','MK Thai hot pot at Terminal 21: familiar food, vegetarian options'],'a']]},
  {d:['2/12（五）','Fri 12 Feb'],t:['HYROX 比賽日一','HYROX race day 1'],s:[
   ['06:00',['飯店早餐','Breakfast at the hotel'],['',''],''],
   ['06:15',['依 wave 時間分梯專車前往 BITEC','Coaches to BITEC by start wave'],['早、中、晚三梯出發','Early, mid and late departures'],'c'],
@@ -681,11 +671,11 @@ const D=[
   ['06:15',['專車前往 BITEC','Coach to BITEC'],['',''],'c'],
   [['全天','All day'],['Pro Doubles、Mixed Doubles 等團體賽與加油','Pro Doubles, Mixed Doubles and cheering'],['',''],''],
   [['賽後','After racing'],['賽後運動按摩','Post-race sports massage'],['比完立刻放鬆','Loosen up straight away'],'c'],
-  ['21:00',['慶功晚宴','Celebration dinner'],['Ballad Riverside 河岸餐廳與頂樓酒吧；L3 已包含','Ballad Riverside restaurant and rooftop bar; included in L3'],'a']]},
+  ['21:00',['慶功晚宴','Celebration dinner'],['Ballad Riverside 河岸餐廳與頂樓酒吧','Ballad Riverside restaurant and rooftop bar'],'a']]},
  {d:['2/14（日）','Sun 14 Feb'],t:['恢復日','Recovery day'],s:[
   [['上午','Morning'],['悠閒早餐','Slow breakfast'],['睡飽再出門','Sleep in first'],''],
-  ['11:00',['SO/SPA 恢復療程','Recovery treatment at SO/SPA'],['',''],'a'],
-  ['13:00',['健康午餐','Healthy lunch'],['Dusit Thani 的 Pavilion 餐廳','Pavilion at Dusit Thani'],''],
+  ['11:00',['SO/SPA 恢復療程','Recovery treatment at SO/SPA'],['L3 已包含','Included in L3'],'a'],
+  ['13:00',['健康午餐','Healthy lunch'],['Dusit Thani 的 Pavilion 餐廳；L3 的營養規劃餐','Pavilion at Dusit Thani; an L3 nutrition-plan meal'],''],
   ['14:00',['泰式草藥球工作坊','Thai herbal compress workshop'],['學做賽後熱敷用的草藥球','Make the herbal balls used for post-race warm compresses'],'a'],
   ['16:00',['Benjakiti、Lumphini 公園恢復散步','Recovery walk in Benjakiti and Lumphini parks'],['',''],''],
   ['18:00',['晚餐','Dinner'],['Lake \u2019n Park','Lake \u2019n Park'],'']]},
@@ -709,24 +699,20 @@ function drawDay(){
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.id.split('-')[1];drawDay();$('day-'+day).focus();});
 
 /* culture run */
-const INC=[['專業文化導遊','Culture guide','講解皇家古城、寺廟與在地歷史','Stories of the old royal city, temples and local history'],['配速員 Running Leader','Running leader','暖身、配速、跑後伸展','Warm-up, pacing and stretching'],['高蛋白健康早餐','High-protein breakfast','合作餐廳，跑完就吃','At a partner restaurant, right after the run'],['運動補給','Hydration and fuel','飲水、電解質、水果','Water, electrolytes, fruit'],['專業運動攝影','Action photography','動態照、個人照、團體照','Action, portrait and group shots'],['蛋白粉試用包','Protein samples','每人 2–3 包獨立包裝','2–3 sachets each'],['在地支援','Local support','路線踩點、天候評估、緊急應變','Scouted route, weather checks, emergency cover'],['紀念卡或電子證書','Keepsake card or e-certificate','留下這趟晨跑的紀錄','A record of your run']];
-const TL=[['06:30','集合、暖身、領取補給','Meet, warm up, collect fuel','',''],['06:45','皇家古城文化慢跑','Culture run through the old royal city','導遊與配速員隨行','With guide and pacer'],['07:15','歷史文化探索與攝影','History stops and photos','景點停留、解說、補水','Stops, stories, water'],['07:45','河岸慢跑與紀念照','Riverside run and group photo','',''],['08:15','跑後伸展與高蛋白早餐','Stretch and high-protein breakfast','發放蛋白粉與紀念品','Protein samples and keepsakes'],['09:00','解散，自由安排行程','Finish; the rest of the day is yours','','']];
-const VS=[['自己找路線','Find your own route','預先踩點的安全路線','A scouted, safe route'],['自己查歷史','Look up the history yourself','專業導遊現場講解','A guide tells the story on the spot'],['自己帶水','Carry your own water','雄獅準備運動補給','Fuel and water provided'],['自己找早餐','Hunt for breakfast','合作高蛋白早餐','High-protein breakfast booked'],['只能自拍','Selfies only','專業運動攝影','Professional action photos'],['出狀況自己處理','Sort out problems alone','在地人員支援','Local staff on hand']];
+const INC=[['專業導遊','Guide','沿途講解周邊街區與在地生活','Stories of the neighbourhood and local life along the way'],['配速員 Running Leader','Running leader','暖身、配速、跑後伸展','Warm-up, pacing and stretching'],['運動補給','Hydration','飲水與電解質','Water and electrolytes'],['在地支援','Local support','路線踩點、天候評估、緊急應變','Scouted route, weather checks, emergency cover']];
+const TL=[['06:30','集合、暖身','Meet and warm up','',''],['06:45','Benjakiti 公園慢跑','Run through Benjakiti Park','導遊與配速員隨行','With guide and pacer'],['07:30','周邊街區與 Lumphini 公園','Streets and Lumphini Park','停留解說、補水','Stops, stories, water'],['08:30','跑後伸展','Post-run stretch','',''],['09:00','解散，自由安排行程','Finish; the rest of the day is yours','','']];
+const VS=[['自己找路線','Find your own route','預先踩點的安全路線','A scouted, safe route'],['只看到風景','Just the scenery','導遊講解街區故事','A guide tells the neighbourhood\u2019s stories'],['自己帶水','Carry your own water','雄獅準備飲水與電解質','Water and electrolytes provided'],['一個人跑','Run alone','跟其他旅客一起跑','Run with other travellers'],['出狀況自己處理','Sort out problems alone','在地人員支援','Local staff on hand']];
 function drawRun(){
  $('incl').innerHTML=INC.map(i=>`<li>${ok}<span><b>${t2(i,0)}</b><small>${t2(i,2)}</small></span></li>`).join('');
  $('tline').innerHTML=TL.map(t=>`<li><time>${t[0]}</time><b>${t2(t,1)}</b>${t[3]?`<small>${t2(t,3)}</small>`:''}</li>`).join('');
  $('vs').innerHTML=`<div class="h">${['自己慢跑','Running alone'][li]}</div><div class="h us">Bangkok Run &amp; Explore</div>`+VS.map(v=>`<div>${t2(v,0)}</div><div>${t2(v,2)}</div>`).join('');
- rcalc();
 }
-const rcalc=()=>{const x=+$('rpax').value;$('rpaxl').textContent=u('paxTot',x);$('rtotal').textContent=nt(1290*x);if(tab==='run')$('mtot').textContent=nt(1290*x);};
-$('rpax').onchange=rcalc;
-$('rbook').onclick=()=>{$('rmsg').textContent=u('rbooked');};
 
 /* tabs */
 const TAB={
  event:{img:'event',alt:['室內體能競賽中，選手推著負重雪橇衝刺，觀眾在護欄旁加油','Athletes push weighted sleds in an indoor fitness race while spectators cheer'],t:['HYROX Bangkok 賽事旅遊','HYROX Bangkok race trips'],s:['專心比賽，後勤交給雄獅。報名、接駁、補給、賽後恢復一次安排好，陪你來的親友也有自己的假期。','Focus on racing and leave the logistics to Lion. Entry, shuttles, fuel and recovery are sorted, and the people who come with you get a holiday of their own.'],sub:['基本配套、進階支援、專業備賽三個等級','Three levels: essentials, advanced support, pro race prep']},
  fit:{img:'fit',alt:['清晨的曼谷高樓飯店健身房，窗外是河景與天際線，旅客在划船機、壺鈴與瑜伽墊上訓練','Travellers training in a high-rise Bangkok hotel gym at dawn, with river and skyline views'],t:['泰國運動自由行','Sports holidays in Thailand'],s:['旅行不中斷訓練，也能試試平常接觸不到的運動。全年都能出發，只在預約時間到場，其餘自由安排。','Keep training while you travel, or try a sport you never get to at home. Go any time of year; show up for your booked sessions and plan the rest yourself.'],sub:['基本體驗、完整休閒、健康度假三個等級','Three levels: essentials, complete leisure, wellness retreat']},
- run:{img:'run',alt:['清晨的曼谷河岸步道，五位跑者沿著昭披耶河慢跑，對岸是寺廟','Five runners on a Bangkok riverside path at dawn, a temple across the Chao Phraya'],t:['清晨跑進曼谷老城','Run into old Bangkok at dawn'],s:['跟著導遊與配速員跑過皇家古城和河岸，跑完吃高蛋白早餐，9 點前結束，不佔用白天行程。','Run the old royal city and the riverbank with a guide and a pacer, then a high-protein breakfast. Finished by 9am, so your day stays free.'],sub:['','']}
+ run:{img:'run',alt:['清晨的曼谷河岸步道，五位跑者沿著昭披耶河慢跑，對岸是寺廟','Five runners on a Bangkok riverside path at dawn, a temple across the Chao Phraya'],t:['清晨跑進曼谷','Run into Bangkok at dawn'],s:['跟著導遊與配速員跑過公園與周邊街區，9 點前結束，不佔用白天行程。含在運動自由行三個等級內。','Run through the parks and nearby streets with a guide and a pacer, done by 9am so your day stays free. Included in every sports holiday package.'],sub:['','']}
 };
 let tab='event',lastTab='';
 function route(){
@@ -739,12 +725,12 @@ function route(){
  $('shareOut').textContent='';
  const T=TAB[tab];
  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
- $('htitle').textContent=L(T.t);const im=$('himg');if(!im.src.endsWith(T.img+'.webp'))im.src=''+T.img+'.webp';im.alt=L(T.alt);$('hsub').textContent=L(T.s);
+ $('htitle').textContent=L(T.t);const im=$('himg');if(!im.src.endsWith(T.img+'.webp'))im.src=T.img+'.webp';im.alt=L(T.alt);$('hsub').textContent=L(T.s);
  const run=tab==='run';
  $('hflow').hidden=run;
  $('booking').hidden=run;$('runPage').hidden=!run;
  $('mlink').href=run?'#rsumh':'#summary';
- if(run){drawRun();return;}
+ if(run){drawRun();$('mtot').textContent=li?'Included':'已含在套裝';return;}
  $('s1sub').textContent=L(T.sub);
  $('evCards').hidden=tab!=='event';$('neCards').hidden=tab!=='fit';$('itin').hidden=tab!=='event';
  const p=prod();
@@ -762,7 +748,7 @@ function setLang(n){
  $('lzh').setAttribute('aria-pressed',String(!n));$('len').setAttribute('aria-pressed',String(!!n));
  document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.zh===undefined)e.dataset.zh=e.textContent;e.textContent=n?e.dataset.en:e.dataset.zh;});
  document.querySelectorAll('[data-en-label]').forEach(e=>{if(e.dataset.zhLabel===undefined)e.dataset.zhLabel=e.getAttribute('aria-label');e.setAttribute('aria-label',n?e.dataset.enLabel:e.dataset.zhLabel);});
- $('msg').textContent='';$('rmsg').textContent='';
+ $('msg').textContent='';
  try{localStorage.setItem('tim-lang',n?'en':'zh');}catch(e){}
  route();
 }
